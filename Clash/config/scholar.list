@@ -1,5 +1,5 @@
 # 内容：Scholar 国内外学术网站
-# 数量：78条
+# 数量：80条
 DOMAIN-SUFFIX,acm.org
 DOMAIN-SUFFIX,acs.org
 DOMAIN-SUFFIX,aip.org
@@ -79,3 +79,5 @@ DOMAIN-SUFFIX,worldscientific.com
 DOMAIN-SUFFIX,aeaweb.org
 DOMAIN-SUFFIX,nber.org
 DOMAIN-SUFFIX,gradescope.com
+DOMAIN-SUFFIX,aom.org
+DOMAIN-SUFFIX,cnpereading.com
