@@ -11,14 +11,19 @@ tun:
   stack: mixed
   auto-route: true
   auto-detect-interface: true
+  strict-route: true
+  inet6-address:
+  - fdfe:dcba:9876::1/126
+  dns-mode: native
   dns-hijack:
   - any:53
+  - tcp://any:53
 dns:
   enable: true
   ipv6: true
   nameserver:
-  - https://cloudflare-dns.com/dns-query
-  - https://dns.google/dns-query
+  - 'https://cloudflare-dns.com/dns-query#🚀 节点选择'
+  - 'https://dns.google/dns-query#🚀 节点选择'
   direct-nameserver:
   - https://doh.pub/dns-query
   - https://dns.alidns.com/dns-query
@@ -36,12 +41,133 @@ dns:
   - ntp.*.com
   - +.market.xiaomi.com
   - auth.openai.com
+  - +.{{ request.tailzone }}
+  - +.tailscale.com
+  - +.tailscale.io
+  - '*.localdomain'
+  - '*.example'
+  - '*.invalid'
+  - '*.localhost'
+  - '*.test'
+  - '*.home.arpa'
+  - 'time.*.gov'
+  - 'time.*.edu.cn'
+  - 'time.*.apple.com'
+  - 'time-ios.apple.com'
+  - 'time1.*.com'
+  - 'time2.*.com'
+  - 'time3.*.com'
+  - 'time4.*.com'
+  - 'time5.*.com'
+  - 'time6.*.com'
+  - 'time7.*.com'
+  - 'ntp1.*.com'
+  - 'ntp2.*.com'
+  - 'ntp3.*.com'
+  - 'ntp4.*.com'
+  - 'ntp5.*.com'
+  - 'ntp6.*.com'
+  - 'ntp7.*.com'
+  - '*.time.edu.cn'
+  - '*.ntp.org.cn'
+  - '+.pool.ntp.org'
+  - 'time1.cloud.tencent.com'
+  - 'music.163.com'
+  - '*.music.163.com'
+  - '*.126.net'
+  - 'musicapi.taihe.com'
+  - 'music.taihe.com'
+  - 'songsearch.kugou.com'
+  - 'trackercdn.kugou.com'
+  - '*.kuwo.cn'
+  - 'api-jooxtt.sanook.com'
+  - 'api.joox.com'
+  - 'joox.com'
+  - 'y.qq.com'
+  - '*.y.qq.com'
+  - 'streamoc.music.tc.qq.com'
+  - 'mobileoc.music.tc.qq.com'
+  - 'isure.stream.qqmusic.qq.com'
+  - 'dl.stream.qqmusic.qq.com'
+  - 'aqqmusic.tc.qq.com'
+  - 'amobile.music.tc.qq.com'
+  - '*.xiami.com'
+  - '*.music.migu.cn'
+  - 'music.migu.cn'
+  - '+.msftconnecttest.com'
+  - '+.msftncsi.com'
+  - 'localhost.ptlogin2.qq.com'
+  - 'localhost.sec.qq.com'
+  - '+.stun.playstation.net'
+  - 'xbox.*.*.microsoft.com'
+  - '*.*.xboxlive.com'
+  - 'xbox.*.microsoft.com'
+  - 'xnotify.xboxlive.com'
+  - '+.battlenet.com.cn'
+  - '+.wotgame.cn'
+  - '+.wggames.cn'
+  - '+.wowsgame.cn'
+  - '+.wargaming.net'
+  - 'proxy.golang.org'
+  - 'stun.*.*'
+  - 'stun.*.*.*'
+  - '+.stun.*.*'
+  - '+.stun.*.*.*'
+  - '+.stun.*.*.*.*'
+  - '+.stun.*.*.*.*.*'
+  - 'heartbeat.belkin.com'
+  - '*.linksys.com'
+  - '*.linksyssmartwifi.com'
+  - '*.router.asus.com'
+  - 'mesu.apple.com'
+  - 'swscan.apple.com'
+  - 'swquery.apple.com'
+  - 'swdownload.apple.com'
+  - 'swcdn.apple.com'
+  - 'swdist.apple.com'
+  - 'lens.l.google.com'
+  - 'stun.l.google.com'
+  - 'na.b.g-tun.com'
+  - '+.nflxvideo.net'
+  - '*.square-enix.com'
+  - '*.finalfantasyxiv.com'
+  - '*.ffxiv.com'
+  - '*.ff14.sdo.com'
+  - 'ff.dorado.sdo.com'
+  - '*.mcdn.bilivideo.cn'
+  - '+.media.dssott.com'
+  - 'shark007.net'
+  - 'Mijia Cloud'
+  - '+.cmbchina.com'
+  - '+.cmbimg.com'
+  - 'local.adguard.org'
+  - '+.sandai.net'
+  - '+.n0808.com'
+  - '+.uu.163.com'
+  - 'ps.res.netease.com'
+  - '+.pub.3gppnetwork.org'
+  - 'geosite:category-games'
+  - '+.srv.nintendo.net'
+  - '*.n.n.srv.nintendo.net'
+  - '+.cdn.nintendo.net'
   fake-ip-range: 198.18.0.1/16
+  fake-ip-range6: fdfe:dcba:9876::1/64
   use-hosts: false
   use-system-hosts: false
   enhanced-mode: fake-ip
   nameserver-policy:
     +.{{ request.tailzone }}: tailscale://travel-ts
+    'geosite:cn':
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+# 过滤 Fake IP 只影响 DNS。STUN 还需要在普通直连和 GeoIP 规则前按 UDP 目标分流。
+rule-providers:
+  travel-stun:
+    type: inline
+    behavior: classical
+    payload:
+    - AND,((NETWORK,UDP),(DST-PORT,3478),(IP-CIDR,111.206.174.2/31))
+    - AND,((NETWORK,UDP),(DST-PORT,3478-3479/5349/19302-19309))
 proxy-providers:
   travel-tailscale:
     type: inline
