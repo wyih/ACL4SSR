@@ -1,0 +1,55 @@
+# 供 wyih-travel.ini 使用。内置登录状态保存在各自设备上。
+mode: rule
+log-level: info
+allow-lan: false
+mixed-port: 7890
+ipv6: true
+unified-delay: true
+tcp-concurrent: true
+tun:
+  enable: true
+  stack: mixed
+  auto-route: true
+  auto-detect-interface: true
+  dns-hijack:
+  - any:53
+dns:
+  enable: true
+  ipv6: true
+  nameserver:
+  - https://cloudflare-dns.com/dns-query
+  - https://dns.google/dns-query
+  direct-nameserver:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  direct-nameserver-follow-policy: false
+  default-nameserver:
+  - tls://223.5.5.5
+  proxy-server-nameserver:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  respect-rules: true
+  fake-ip-filter:
+  - +.lan
+  - +.local
+  - time.*.com
+  - ntp.*.com
+  - +.market.xiaomi.com
+  - auth.openai.com
+  fake-ip-range: 198.18.0.1/16
+  use-hosts: false
+  use-system-hosts: false
+  enhanced-mode: fake-ip
+  nameserver-policy:
+    +.{{ request.tailzone }}: tailscale://travel-ts
+proxy-providers:
+  travel-tailscale:
+    type: inline
+    payload:
+    - name: travel-ts
+      type: tailscale
+      hostname: clash-travel
+      state-dir: ./tailscale-travel
+      ephemeral: false
+      accept-routes: true
+      udp: true
